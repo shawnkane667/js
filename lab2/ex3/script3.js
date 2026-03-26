@@ -1,13 +1,17 @@
-//оцінювання
 function transferGradeToTextShort(grade) {
-    if (isNaN(grade) || grade === 0 && document.getElementById('gradeInput').value === "") return "Порожньо";
-    return (grade >= 90 && grade <= 100) ? "Відмінно" :
-           (grade >= 75 && grade < 90) ? "Добре" :
-           (grade >= 60 && grade < 75) ? "Задовільно" :
-           (grade >= 0 && grade < 60) ? "Незадовільно" : "Невірна оцінка";
+    if (grade >= 90 && grade <= 100) {
+        return "Відмінно";
+    } else if (grade >= 75 && grade < 90) {
+        return "Добре";
+    } else if (grade >= 60 && grade < 75) {
+        return "Задовільно";
+    } else if (grade >= 0 && grade < 60) {
+        return "Незадовільно";
+    } else {
+        return "Невірна оцінка";
+    }
 }
 
-//сезони
 function transferSeasonToText(month) {
     return (month >= 1 && month <= 2 || month === 12) ? "Зима" :
            (month >= 3 && month <= 5)                 ? "Весна" :
@@ -16,27 +20,18 @@ function transferSeasonToText(month) {
            "Невірний місяць";
 }
 
-//вивід
-function handleGrade() {
-    let inputElement = document.getElementById('gradeInput');
-    let val = Number(inputElement.value);
-    let result = transferGradeToTextShort(val);
+console.log("--- ТЕСТУВАННЯ ОЦІНОК ---");
+const gradesToTest = [95, 82, 65, 40, 105]; 
 
-    document.getElementById('gradeOut').innerText = "Результат: " + result;
- 
-    console.log("--- Перевірка оцінки ---");
-    console.log("Введено бал:", val);
-    console.log("Результат:", result);
-}
+gradesToTest.forEach(g => {
+    const result = transferGradeToTextShort(g);
+    console.log(`Бал: ${g} => Результат: ${result}`);
+});
 
-function handleSeason() {
-    let inputElement = document.getElementById('monthInput');
-    let val = Number(inputElement.value);
-    let result = transferSeasonToText(val);
+console.log("\n--- ТЕСТУВАННЯ СЕЗОНІВ ---");
+const monthsToTest = [1, 4, 7, 10, 13];
 
-    document.getElementById('seasonOut').innerText = "Сезон: " + result;
-    
-    console.log("--- Перевірка сезону ---");
-    console.log("Введено місяць:", val);
-    console.log("Визначено як:", result);
-}
+monthsToTest.forEach(m => {
+    const result = transferSeasonToText(m);
+    console.log(`Місяць ${m} => Сезон: ${result}`);
+});

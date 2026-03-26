@@ -1,28 +1,30 @@
-function checkRange() {
-    const val = Number(document.getElementById('numInput').value);
+function checkRange(val) {
     const min = 10;
     const max = 50;
-    
-    // Перевіряємо, чи число знаходиться в межах
+
     const inRange = val >= min && val <= max;
-    
-    // Вивід у консоль
-    console.log(`Введене число: ${val}`);
-    console.log(`Чи в діапазоні (${min}-${max}): ${inRange}`);
 
-    document.getElementById('rangeResult').innerText = inRange 
-        ? "Число в діапазоні" 
-        : "Число поза діапазоном";
+    console.log("--- 1. Перевірка діапазону ---");
+    console.log(`Число для перевірки: ${val}`);
+    console.log(`Чи знаходиться воно між ${min} та ${max}?`, inRange);
+    
+    return inRange;
 }
 
-let isHappy = true;
+function toggleStatus(currentState) {
+    const newStatus = !currentState;
 
-function toggleStatus() {
-    // Оператор NOT змінює true на false і навпаки
-    isHappy = !isHappy; 
+    console.log("--- 2. Зміна стану not ---");
+    console.log(`Початковий стан: ${currentState}`);
+    console.log(`Новий стан після !: ${newStatus}`);
     
-    // Вивід у консоль
-    console.log("Поточний стан (isHappy):", isHappy);
-    
-    document.getElementById('statusText').innerText = isHappy;
+    return newStatus;
 }
+
+const testNumber = 25; 
+checkRange(testNumber);
+
+console.log("\n")
+
+const isHappy = true;
+toggleStatus(isHappy);
