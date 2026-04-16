@@ -1,4 +1,4 @@
-function ex6(base, exponent) {//step
+function ex6(base, exponent) {
     let result = Math.pow(base, exponent);
     return result;
 }

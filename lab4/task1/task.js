@@ -124,7 +124,7 @@ function ex6() {
   const toggleBookAvailability = (title, isBorrowed) => {
     const book = books.find((b) => b.title === title);
     if (book) {
-      book.isAvailable = !isBorrowed;
+      books = books.map(()=>{}) //isAvailable = !isBorrowed;
       console.log(`"${title}": ${book.isAvailable}`);
     }
   };
