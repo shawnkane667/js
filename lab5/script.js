@@ -1,3 +1,4 @@
+        //1 завдання
         let idleTimeout;
 
         function toggleLight() {
